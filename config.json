@@ -1,0 +1,118 @@
+{
+ "_held_fixed": "One design domain, one grid, one material, one out-of-plane thickness, one set of bolt nodes, one load pad. Equal mass is EXACT: each candidate's shape family is defined by an inclusion-level field and the n_solid cells of lowest level are taken, so every candidate has the identical integer cell count rather than a bisected approximation (the Video 19 lesson -- 'equal by construction' is a claim, not a guarantee).",
+ "_line": "Spinoff line (SKILL.md §42). No Medium article; every other §38 deliverable applies.",
+ "_metric": "TROPHY = P_limit, the collapse load from an elastoplastic displacement-controlled path. SECOND AXIS = P_damage, the load at which the yielded AREA first reaches 1% of the bracket. Locked before production per SKILL.md §5.",
+ "_title": "Spinoff 001 — Which Bracket Breaks Last? Same Metal. Same Mass.",
+ "_why_two": "A sharp 90-degree re-entrant corner is an elastic stress singularity: the stress goes as r^(lambda-1), lambda ~ 0.5445, so SOME material at that corner is above yield at any load at all. The sharp bracket therefore has no finite first-yield load, and a number read off the peak element stress does not measure one -- it measures the element size, and halves every time the mesh does. Both ranked metrics are mesh-independent by construction: the limit load converges because plasticity spreads the singular field into a finite plastic zone, and the damage load converges because it integrates a field instead of sampling a singular one. The peak stress is reported only as the disclosed evidence that it does not converge. A first draft used the Theory of Critical Distances instead; it was dropped because a fixed averaging length is small compared with one candidate's limbs and large compared with another's, which is not a fair measurement (see report.md).",
+ "audio": {
+  "bgm_dbfs": -6.0,
+  "limiter_ceiling_dbfs": -1.0,
+  "narration_dbfs": -4.0,
+  "sfx_dbfs": -9.0
+ },
+ "compute_budget": {
+  "hard_cap_s_per_case": 300.0,
+  "target_s_per_case": 60.0
+ },
+ "confounds": {
+  "damage_fractions": [
+   0.005,
+   0.01,
+   0.02
+  ],
+  "fillet_radius_fracs": [
+   0.08,
+   0.12,
+   0.16
+  ],
+  "mesh_sizes": [
+   120,
+   160,
+   200
+  ],
+  "pad_fracs": [
+   0.06,
+   0.1,
+   0.14
+  ],
+  "topopt_rmin": [
+   2.0,
+   3.0,
+   4.5
+  ]
+ },
+ "geometry": {
+  "_critical_distance_frac": "Radius of the smoothing disc used for the RENDERED stress picture only. Nothing is ranked on it -- see _why_two. Kept because a raw singular field renders as one white pixel and tells the viewer nothing.",
+  "_fillet_radius_frac": "0.12 of the domain = 28.8 mm, fixed a priori BEFORE any run and swept in the confound. It is 0.73 of the sharp bracket's leg thickness, a normal engineering fillet.",
+  "_gusset_leg_ratio": "The gusset's legs are 3.0 x the leg thickness, so ONE parameter scales the whole bracket and the mass budget still lands exactly.",
+  "_load_pad": "The load is applied through a rigid platen over the last 10% of the shelf. A point load on a continuum is its own singularity, so the pad is part of the fairness definition, identical in all four.",
+  "_n_elements": "160 x 160 on a 240 mm square, i.e. 1.5 mm elements. Chosen from a measured mesh study, not from taste: the sharp bracket's limit load moves 10% from N=80 to N=120 and 3.5% across N=120/160/200, and the fillet radius -- the one length scale the geometry depends on -- is 19.2 elements at this size.",
+  "bolt_patch_frac": 0.08,
+  "critical_distance_frac": 0.08,
+  "domain_size": 0.24,
+  "fillet_radius_frac": 0.12,
+  "gusset_leg_ratio": 3.0,
+  "load_pad_frac": 0.1,
+  "n_elements": 160,
+  "plate_thickness": 0.008,
+  "volume_fraction": 0.3
+ },
+ "material": {
+  "E": 210000000000.0,
+  "_note": "Elastic-perfectly-plastic von Mises. No hardening on purpose: with hardening the load never plateaus and 'the collapse load' becomes a displacement threshold somebody picked.",
+  "density": 7850.0,
+  "name": "structural steel",
+  "nu": 0.3,
+  "sigma_y": 250000000.0
+ },
+ "random_seed": 12345,
+ "ranking": {
+  "_locked": "Highest collapse load wins. Within 3% of each other, the higher damage load takes it. Written down before the first production run.",
+  "tie_break": "P_damage",
+  "tie_fraction": 0.03,
+  "trophy": "P_limit"
+ },
+ "solver": {
+  "_damage_fraction": "P_damage is the load at which the yielded AREA first reaches 1% of the bracket. It replaces first yield, which does not exist for the sharp bracket: its corner stress diverges, so some material there is plastic at any load at all. Locked at 1% before production; swept at 0.5% and 2% in the confound, where the gate is that the RANKING does not move.",
+  "_steps": "TWO-PHASE adaptive displacement increments. While nothing has yielded the increment grows x1.25 per step from 2% of the bracket's elastic deflection at 1 kN. The moment the first Gauss point yields it is reset to whatever moves the load by 2% of the load reached so far (using that bracket's own elastic stiffness) and then creeps up x1.08. No single fixed schedule works, because an L-bracket carries the load in BENDING and the optimised bracket carries it AXIALLY: their stiffnesses differ 33x and their collapse displacements, in units of the 1 kN deflection, differ 4x. A schedule sized for one put four times the yield load on the gusset in step 1 (floating-point overflow, reported as a collapse) and left the optimised bracket short of its own plateau at step 70.",
+  "damage_fraction": 0.01,
+  "elastic_growth": 1.25,
+  "first_step_frac": 0.02,
+  "max_newton": 25,
+  "n_steps": 90,
+  "newton_tol": 1e-06,
+  "plastic_growth": 1.08,
+  "plastic_step_frac": 0.02,
+  "plateau_hits": 3,
+  "plateau_tol": 0.0002,
+  "reference_load": 1000.0,
+  "step_cap_frac": 4.0
+ },
+ "topopt": {
+  "_objective": "MINIMUM COMPLIANCE -- stiffness, which is what topology optimisation is actually for. It is then judged on strength like everyone else. That mismatch is the honest disclosure, not a bug.",
+  "_passive": "The metal under the bolts and under the load pad is passive solid, so the optimiser cannot delete the material a boundary condition is applied to.",
+  "move": 0.2,
+  "n_iter": 140,
+  "penal": 3.0,
+  "rmin_cells": 3.0
+ },
+ "validation": {
+  "_mesh_limit_tol": "10% across N=120/160/200. Set from the measured convergence trend before any ranking was looked at (SKILL.md §10); the ranking gate is separate and is exact -- the order must not move.",
+  "cantilever_tol": 0.03,
+  "cst_cross_check_tol": 0.05,
+  "equal_mass_exact": true,
+  "hole_kt_tol": 0.05,
+  "mesh_limit_tol": 0.1,
+  "notched_limit_tol": 0.08,
+  "patch_test_tol": 1e-10,
+  "return_map_tol": 1e-09,
+  "symmetry_tol": 1e-08
+ },
+ "video": {
+  "_note_format": "9:16 only, per SKILL.md §20a.",
+  "fps": 30,
+  "height_9x16": 1920,
+  "output_filename_9x16": "bracket_battle_9x16.mp4",
+  "width_9x16": 1080
+ }
+}

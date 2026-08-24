@@ -1,0 +1,68 @@
+{
+ "budget_cells": 7680,
+ "results": {
+  "sharp": {
+   "P_limit": 6345.883778230282,
+   "P_damage": 4669.359323939616,
+   "n_cells": 7680,
+   "mass_kg": 1.085184,
+   "stiffness_N_per_m": 2203127.2659564307,
+   "plateaued": true,
+   "steel_in_outer_third": 0.17942708333333332,
+   "working_fraction": 0.31171875,
+   "runtime_s": 32.0
+  },
+  "fillet": {
+   "P_limit": 6690.833176133692,
+   "P_damage": 4930.193622225928,
+   "n_cells": 7680,
+   "mass_kg": 1.085184,
+   "stiffness_N_per_m": 2406047.5438918574,
+   "plateaued": true,
+   "steel_in_outer_third": 0.17942708333333332,
+   "working_fraction": 0.3171875,
+   "runtime_s": 34.8
+  },
+  "gusset": {
+   "P_limit": 7222.136181788404,
+   "P_damage": 5824.40221257469,
+   "n_cells": 7680,
+   "mass_kg": 1.085184,
+   "stiffness_N_per_m": 3127105.794621395,
+   "plateaued": true,
+   "steel_in_outer_third": 0.13802083333333334,
+   "working_fraction": 0.24557291666666667,
+   "runtime_s": 32.4
+  },
+  "topopt": {
+   "P_limit": 29987.982602888656,
+   "P_damage": 27774.945886275254,
+   "n_cells": 7680,
+   "mass_kg": 1.085184,
+   "stiffness_N_per_m": 73595335.28414886,
+   "plateaued": true,
+   "steel_in_outer_third": 0.31536458333333334,
+   "working_fraction": 0.56640625,
+   "runtime_s": 43.3
+  },
+  "triangle": {
+   "P_limit": 21338.99385773755,
+   "P_damage": 18125.391767661873,
+   "n_cells": 7680,
+   "mass_kg": 1.085184,
+   "stiffness_N_per_m": 32257436.396314673,
+   "plateaued": true,
+   "steel_in_outer_third": 0.176953125,
+   "working_fraction": 0.4376302083333333,
+   "runtime_s": 32.3
+  }
+ },
+ "derived": {
+  "triangle_over_best_hand_drawn": 2.954665118548542,
+  "optimised_over_best_hand_drawn": 4.152231673297358,
+  "optimised_over_triangle": 1.4053138026474932
+ },
+ "verified": true,
+ "quick": false,
+ "runtime_s": 174.7
+}

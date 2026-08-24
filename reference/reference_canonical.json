@@ -1,0 +1,27 @@
+{
+ "what_this_file_is": "The numbers this package must reproduce, taken from the ORIGINAL study output, not from this package. sharp/fillet/gusset/topopt come from the parent bracket study (its own simulation_results.json); triangle comes from the run that produced the video.",
+ "source": {
+  "sharp": "parent study metrics.sharp.P_limit",
+  "fillet": "parent study metrics.fillet.P_limit",
+  "gusset": "parent study metrics.gusset.P_limit",
+  "topopt": "parent study metrics.topopt.P_limit",
+  "triangle": "this study, true_triangle_run.npz triangle_P (float32 storage)"
+ },
+ "P_limit_N": {
+  "sharp": 6345.8838,
+  "fillet": 6690.8332,
+  "gusset": 7222.1362,
+  "topopt": 29987.9826,
+  "triangle": 21338.9941
+ },
+ "derived": {
+  "triangle_over_best_hand_drawn": 2.9547,
+  "optimised_over_best_hand_drawn": 4.1522,
+  "optimised_over_triangle": 1.4053
+ },
+ "tolerance": {
+  "relative": 0.01,
+  "note": "The triangle reference is stored as float32 in the source npz, so it carries about seven significant figures; 1% is far outside that and far outside solver noise."
+ },
+ "cells_each": 7680
+}
